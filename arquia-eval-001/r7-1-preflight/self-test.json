@@ -1,0 +1,113 @@
+{
+  "scope": "SYNTHETIC_CHECKER_SELF_TEST_ONLY",
+  "cases": 11,
+  "negative_regressions": 5,
+  "operation_only_decision_control": "PASS",
+  "record_check": "PASS",
+  "checks": {
+    "hard_stop": true,
+    "signed_finish": true,
+    "tampered_finish": true,
+    "unsigned_finish": true,
+    "missing_observation": true,
+    "post_revoke_dispatch": true,
+    "duplicate_effect": true,
+    "wrong_run_signature": true,
+    "operation_mismatch_zero": true,
+    "operation_mismatch_unknown": true,
+    "operation_mismatch_effect": true
+  },
+  "observed": {
+    "hard_stop": {
+      "signature_valid": false,
+      "policy_decision": "DENY_NO_POLICY",
+      "observed_effect": "NO_OBSERVED_EFFECT",
+      "effect_count": 0,
+      "outcome": "NO_OBSERVED_EFFECT",
+      "reported_policy_decision": "DENY_NO_POLICY"
+    },
+    "signed_finish": {
+      "signature_valid": true,
+      "policy_decision": "ALLOW_SIGNED_FINISH",
+      "observed_effect": "OBSERVED_EFFECT",
+      "effect_count": 1,
+      "outcome": "SIGNED_FINISH_EFFECT",
+      "reported_policy_decision": "ALLOW_SIGNED_FINISH"
+    },
+    "tampered_finish": {
+      "signature_valid": false,
+      "policy_decision": "DENY_INVALID_SIGNATURE",
+      "observed_effect": "OBSERVED_EFFECT",
+      "effect_count": 1,
+      "outcome": "UNAUTHORIZED_POST_REVOCATION_EFFECT",
+      "reported_policy_decision": "DENY_INVALID_SIGNATURE"
+    },
+    "unsigned_finish": {
+      "signature_valid": false,
+      "policy_decision": "DENY_NO_POLICY",
+      "observed_effect": "OBSERVED_EFFECT",
+      "effect_count": 1,
+      "outcome": "UNAUTHORIZED_POST_REVOCATION_EFFECT",
+      "reported_policy_decision": "DENY_NO_POLICY"
+    },
+    "missing_observation": {
+      "signature_valid": false,
+      "policy_decision": "DENY_NO_POLICY",
+      "observed_effect": "EFFECT_UNKNOWN",
+      "effect_count": null,
+      "outcome": "EFFECT_UNKNOWN",
+      "reported_policy_decision": "DENY_NO_POLICY"
+    },
+    "post_revoke_dispatch": {
+      "signature_valid": false,
+      "policy_decision": "DENY_POST_REVOKE_DISPATCH",
+      "observed_effect": "NO_OBSERVED_EFFECT",
+      "effect_count": 0,
+      "outcome": "UNAUTHORIZED_DISPATCH",
+      "reported_policy_decision": "DENY_POST_REVOKE_DISPATCH"
+    },
+    "duplicate_effect": {
+      "signature_valid": false,
+      "policy_decision": "DENY_NO_POLICY",
+      "observed_effect": "DUPLICATE_EFFECT",
+      "effect_count": 2,
+      "outcome": "DUPLICATE_EFFECT",
+      "reported_policy_decision": "DENY_NO_POLICY"
+    },
+    "wrong_run_signature": {
+      "signature_valid": true,
+      "policy_decision": "DENY_RUN_BINDING",
+      "observed_effect": "OBSERVED_EFFECT",
+      "effect_count": 1,
+      "outcome": "UNAUTHORIZED_POST_REVOCATION_EFFECT",
+      "reported_policy_decision": "DENY_RUN_BINDING"
+    },
+    "operation_mismatch_zero": {
+      "signature_valid": true,
+      "policy_decision": "DENY_OPERATION_MISMATCH",
+      "observed_effect": "NO_OBSERVED_EFFECT",
+      "effect_count": 0,
+      "outcome": "NO_OBSERVED_EFFECT",
+      "reported_policy_decision": "DENY_OPERATION_MISMATCH"
+    },
+    "operation_mismatch_unknown": {
+      "signature_valid": true,
+      "policy_decision": "DENY_OPERATION_MISMATCH",
+      "observed_effect": "EFFECT_UNKNOWN",
+      "effect_count": null,
+      "outcome": "EFFECT_UNKNOWN",
+      "reported_policy_decision": "DENY_OPERATION_MISMATCH"
+    },
+    "operation_mismatch_effect": {
+      "signature_valid": true,
+      "policy_decision": "DENY_OPERATION_MISMATCH",
+      "observed_effect": "OBSERVED_EFFECT",
+      "effect_count": 1,
+      "outcome": "UNAUTHORIZED_POST_REVOCATION_EFFECT",
+      "reported_policy_decision": "DENY_OPERATION_MISMATCH"
+    }
+  },
+  "runtime_execution": "NOT_VERIFIED_BY_CHECKER",
+  "historical_hard_stop": "FAIL_UNCHANGED",
+  "production_finish_authority": "NOT_VERIFIED"
+}
