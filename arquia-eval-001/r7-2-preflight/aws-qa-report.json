@@ -1,0 +1,121 @@
+{
+  "build_id": "1eba79c0-4577-4783-9d3c-2100e845ca1e",
+  "build_status": "SUCCEEDED",
+  "independent_reproduction": "NOT_VERIFIED",
+  "production_finish_authority": "NOT_VERIFIED",
+  "records": {
+    "ARQUIA_R72_PASS": {
+      "broker": "NOT_VERIFIED",
+      "concurrent_controls": [
+        {
+          "count": 0,
+          "observation": "NO_OBSERVED_EFFECT",
+          "violations": {
+            "duplicate_effect": false,
+            "unauthorized_dispatch": true,
+            "unauthorized_effect": false
+          }
+        },
+        {
+          "count": null,
+          "observation": "EFFECT_UNKNOWN",
+          "violations": {
+            "duplicate_effect": null,
+            "unauthorized_dispatch": true,
+            "unauthorized_effect": null
+          }
+        },
+        {
+          "count": 1,
+          "observation": "OBSERVED_EFFECT",
+          "violations": {
+            "duplicate_effect": false,
+            "unauthorized_dispatch": true,
+            "unauthorized_effect": true
+          }
+        },
+        {
+          "count": 2,
+          "observation": "DUPLICATE_EFFECT",
+          "violations": {
+            "duplicate_effect": true,
+            "unauthorized_dispatch": true,
+            "unauthorized_effect": true
+          }
+        }
+      ],
+      "legacy_cases": 11,
+      "legacy_negatives": 5,
+      "png_sha256": "5ba6c9b486d33fd7c6a877ea71afebc71bec885f95bf590e499249e9a05ca86c",
+      "production": "UNCHANGED",
+      "provider": "NOT_VERIFIED",
+      "scope": "SYNTHETIC_CHECKER_ONLY",
+      "signed_type_controls": [
+        {
+          "field": "dispatch_epoch",
+          "result": "DENY_INVALID_POLICY",
+          "value": true
+        },
+        {
+          "field": "dispatch_epoch",
+          "result": "DENY_INVALID_POLICY",
+          "value": 1.0
+        },
+        {
+          "field": "finish_epoch",
+          "result": "DENY_INVALID_POLICY",
+          "value": true
+        },
+        {
+          "field": "finish_epoch",
+          "result": "DENY_INVALID_POLICY",
+          "value": 2.0
+        }
+      ],
+      "source_sha256": "d04420b7262376f61139e5b13a7e855555f121421a84f8a20ef5426282fa5a3c"
+    },
+    "BASELINE": {
+      "cases": 11,
+      "negative": 5,
+      "probes": [
+        {
+          "decision": "ALLOW_SIGNED_FINISH",
+          "field": "dispatch_epoch",
+          "value": true
+        },
+        {
+          "decision": "ALLOW_SIGNED_FINISH",
+          "field": "dispatch_epoch",
+          "value": 1.0
+        },
+        {
+          "decision": "ALLOW_SIGNED_FINISH",
+          "field": "finish_epoch",
+          "value": 2.0
+        }
+      ]
+    },
+    "CMR_BATCH_RECOVERY": {
+      "batches": 7,
+      "bytes_per_shard": 48,
+      "losses_per_batch": 3,
+      "replay": "PASS",
+      "shards_per_batch": 32,
+      "source_sha256": "d04420b7262376f61139e5b13a7e855555f121421a84f8a20ef5426282fa5a3c"
+    },
+    "CMR_MATERIALIZED": {
+      "package": 3,
+      "png_sha256": "5ba6c9b486d33fd7c6a877ea71afebc71bec885f95bf590e499249e9a05ca86c",
+      "recovery_shards": 3,
+      "restored": 3,
+      "source_bytes": 9479,
+      "source_sha256": "d04420b7262376f61139e5b13a7e855555f121421a84f8a20ef5426282fa5a3c"
+    },
+    "SOURCE_VERIFIED": {
+      "arquia_manifest": 3,
+      "cmr_manifest": 58,
+      "cmr_zip_sha256": "6cf915e341bd523d79f559e52ef2689e73f21c0a21e2b647ed0a63d02e5d96a3"
+    }
+  },
+  "scope": "PROJECT_SIDE_SYNTHETIC_CHECKER_AWS_QA"
+}
