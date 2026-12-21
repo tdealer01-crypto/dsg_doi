@@ -1,0 +1,110 @@
+{
+  "schema": "independent-vmplacement-ci-evidence/v1",
+  "provider": "AWS CodeBuild",
+  "region": "ap-southeast-1",
+  "project": "dsg-one-standalone-ci",
+  "build_id": "dsg-one-standalone-ci:0b1962f1-a503-4ba0-be81-c223abccca85",
+  "build_number": 657,
+  "status": "SUCCEEDED",
+  "start_utc": "2026-12-21T06:45:31.521000+00:00",
+  "end_utc": "2026-12-21T06:45:57.183000+00:00",
+  "source": {
+    "type": "NO_SOURCE (buildspec explicitly fetches immutable public Git commit)",
+    "commit": "c05e906d3cbb2501b684af27065cb26dae1234a9",
+    "repository": "https://github.com/tdealer01-crypto/dsg_doi",
+    "verification": "VERIFIED_PUBLIC_SOURCE_SHA from CloudWatch log"
+  },
+  "phases": [
+    {
+      "phase": "SUBMITTED",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "QUEUED",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "PROVISIONING",
+      "status": "SUCCEEDED",
+      "duration_seconds": 4
+    },
+    {
+      "phase": "DOWNLOAD_SOURCE",
+      "status": "SUCCEEDED",
+      "duration_seconds": 1
+    },
+    {
+      "phase": "INSTALL",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "PRE_BUILD",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "BUILD",
+      "status": "SUCCEEDED",
+      "duration_seconds": 18
+    },
+    {
+      "phase": "POST_BUILD",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "UPLOAD_ARTIFACTS",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "FINALIZING",
+      "status": "SUCCEEDED",
+      "duration_seconds": 0
+    },
+    {
+      "phase": "COMPLETED",
+      "status": null,
+      "duration_seconds": null
+    }
+  ],
+  "log_observation": {
+    "provider_api": "CloudWatch Logs GetLogEvents",
+    "events_read": 177,
+    "excerpt_file": "aws-codebuild-657.log",
+    "excerpt_scope": "Actual contiguous source fetch, install, test and replay output; infrastructure/agent messages outside excerpt omitted."
+  },
+  "result": {
+    "r1": {
+      "cases": 20,
+      "solver_checks": 179,
+      "byte_matched_files": 180,
+      "results_sha256": "3e3d1f0cba163cb75cdcac7a10332ba60209bd99ef0538ccba0c554c61d303c1"
+    },
+    "r2": {
+      "cases": 36,
+      "solver_checks": 1250,
+      "oracle_matches": 1250,
+      "semantic_replay": 36,
+      "independent_optimum_checks": 18,
+      "auxiliary_checks": 11,
+      "byte_matched_files": 1251,
+      "dispositions": {
+        "SAFE_PLAN": 6,
+        "SAFE_HOLD": 12,
+        "NO_ACTION": 18
+      },
+      "results_sha256": "f947bc1898319abcd9de51a3f54ffdf486569aaca3e0b1441b11ad6b1c3d3451"
+    },
+    "replay_all_pass": true
+  },
+  "limits": [
+    "Real provider CI execution of offline synthetic models only; no actual PowerShell or Windows cluster test.",
+    "No deployment or permanent CodeBuild project update.",
+    "GitHub publication is an observed provider log excerpt and record, not a cryptographically signed AWS attestation.",
+    "The evidence commit adds documentation only; exact tested commit is identified above."
+  ]
+}

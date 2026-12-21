@@ -1,0 +1,21 @@
+version: 0.2
+phases:
+  install:
+    commands:
+      - set -eu
+      - python3 --version
+      - uname -m
+  build:
+    commands:
+      - |
+        set -eu
+        git init -q r2-review
+        cd r2-review
+        git fetch --depth=1 https://github.com/tdealer01-crypto/dsg_doi.git c05e906d3cbb2501b684af27065cb26dae1234a9
+        git checkout --detach FETCH_HEAD
+        test "$(git rev-parse HEAD)" = "c05e906d3cbb2501b684af27065cb26dae1234a9"
+        echo "VERIFIED_PUBLIC_SOURCE_SHA $(git rev-parse HEAD)"
+        python3 -m venv .venv
+        .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
+        PYTHON=.venv/bin/python bash replay.sh
+        sha256sum replay-r1/results.json replay-r2/results.json

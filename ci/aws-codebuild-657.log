@@ -1,0 +1,117 @@
+From https://github.com/tdealer01-crypto/dsg_doi
+ * branch            c05e906d3cbb2501b684af27065cb26dae1234a9 -> FETCH_HEAD
+HEAD is now at c05e906 Publish independent ClusterTriage VM placement R2 research and replay suite (offline only)
+VERIFIED_PUBLIC_SOURCE_SHA c05e906d3cbb2501b684af27065cb26dae1234a9
+Collecting z3-solver==4.13.3.0 (from -r requirements.txt (line 1))
+  Downloading z3_solver-4.13.3.0-py3-none-manylinux_2_34_aarch64.whl.metadata (602 bytes)
+Downloading z3_solver-4.13.3.0-py3-none-manylinux_2_34_aarch64.whl (26.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.2/26.2 MB 5.6 MB/s eta 0:00:00
+Installing collected packages: z3-solver
+Successfully installed z3-solver-4.13.3.0
+3.11.18 (main, Dec  7 2026, 11:11:56) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]
+Z3 4.13.3.0
+{
+  "scope": "offline synthetic fixtures; source-reviewed transcription, not execution of PowerShell/Hyper-V",
+  "commit": "c2a971b40110c1776664d915aac9f3ed119b6a80",
+  "z3_version": "4.13.3.0",
+  "fixture_count": 20,
+  "solver_checks": 179,
+  "all_expectations_matched": true
+}
+C01_ram_8GiB_shortage FAIL None 0 3
+C02_live_role_collision PASS SAFE_HOLD 0 72
+C03_storage_or_possible_owner PASS SAFE_HOLD 0 72
+C04_n_minus_one_fragmentation PASS SAFE_HOLD 0 192
+C05_sequential_transient FAIL None 0 3
+C06_excluded_background_load FAIL None 0 3
+C07_cpu_oversubscription PASS SAFE_HOLD 0 96
+C08_explicit_affinity PASS SAFE_HOLD 0 180
+C09_site_restriction PASS SAFE_HOLD 0 72
+C10_phase_A_positive PASS SAFE_PLAN 1 36
+C11_off_hold_positive PASS SAFE_HOLD 0 72
+C12_no_live_migration_positive PASS SAFE_HOLD 0 36
+C13_unusable_target_positive BLOCK None 0 3
+C14_safe_live_positive PASS SAFE_PLAN 1 108
+C15_missing_capacity NOT VERIFIED None 0 0
+C16_missing_inventory NOT VERIFIED None 0 0
+C17_conflicting_evidence BLOCK None 0 0
+C18_ambiguous_votes PASS SAFE_PLAN 2 36
+C19_nonclustered_load FAIL None 0 3
+C20_no_feasible_assignment FAIL None 0 3
+R21_safe_staging_sequence PASS SAFE_PLAN 3 28
+R22_explicit_migration_reservation PASS SAFE_HOLD 0 8
+R23_migration_target_restricted PASS SAFE_HOLD 0 8
+R24_csv_owner_restricted PASS SAFE_PLAN 2 36
+R25_missing_csv_eligibility NOT VERIFIED None 0 0
+R26_case_insensitive_duplicate BLOCK None 0 0
+R27_incompatible_hard_policies FAIL None 0 4
+R28_invalid_node_flag BLOCK None 0 0
+R29_failover_target_missing NOT VERIFIED None 0 0
+R30_failover_target_too_narrow FAIL None 0 4
+R31_unknown_migration_overhead NOT VERIFIED None 0 0
+R32_unknown_vm_state NOT VERIFIED None 0 0
+R33_budget_exhaustion NOT VERIFIED None 0 8
+R34_zero_vm_inventory PASS SAFE_HOLD 0 4
+R35_no_LM_preservation PASS SAFE_HOLD 0 12
+R36_pool_spread_improvement PASS SAFE_PLAN 2 148
+{
+  "scope": "offline synthetic model, no live PowerShell execution; safe plan candidate only",
+  "commit": "c2a971b40110c1776664d915aac9f3ed119b6a80",
+  "source": {
+    "Optimize-VMPlacement.ps1": {
+      "git_blob": "ccf339c57d057adbc745c792af5f12d45808062d",
+      "sha256": "853cb9a5b6e515cbae704fe00f2a4e2c7129bdf4d0da7ed4a1f3d7f8fbc2ee45"
+    },
+    "README.md": {
+      "git_blob": "058566d47ad495af29c0491b390c994564eb8593",
+      "sha256": "5c2cce8ef77af0f5d1ac63c614e6ee5a93f44f7542f63548ede27ddf9a76eb6a"
+    },
+    "LICENSE": {
+      "git_blob": "9f743419a2c84b719b2616c5e3753b76f3602b84",
+      "sha256": "b6d993bae0b38fd783852b8f2d880b2cd8c93e33e766015a2ea055353861684f"
+    }
+  },
+  "z3_version": "4.13.3.0",
+  "cases": 36,
+  "original_regression_cases": 20,
+  "new_cases": 16,
+  "statuses": {
+    "FAIL": 7,
+    "PASS": 18,
+    "BLOCK": 4,
+    "NOT VERIFIED": 7
+  },
+  "dispositions": {
+    "NO ACTION": 18,
+    "SAFE_HOLD": 12,
+    "SAFE_PLAN": 6
+  },
+  "solver_checks": 1250,
+  "solver_outcomes": {
+    "sat": 1157,
+    "unsat": 93
+  },
+  "oracle_matches": 1250,
+  "independent_plan_replay_pass": 36,
+  "independent_optimum_checks": 18,
+  "aux_checks": {
+    "snapshot_drift": "PASS",
+    "plan_tamper": "PASS",
+    "rehashed_invalid_plan_rejected_by_semantic_replay": "PASS",
+    "preserve_classes": "PASS",
+    "class_merge_idempotent": "PASS",
+    "missing_class_observation": "PASS",
+    "duplicate_class_input": "PASS",
+    "tie_input_order_stability": "PASS",
+    "simulated_solver_unknown_fail_closed": "PASS",
+    "malformed_input": "PASS",
+    "incomplete_plan_binding": "PASS"
+  },
+  "all_expectations_matched": true
+}
+REPLAY_BYTE_MATCH r1 180
+REPLAY_BYTE_MATCH r2 1251
+REPLAY_ALL_PASS
+3e3d1f0cba163cb75cdcac7a10332ba60209bd99ef0538ccba0c554c61d303c1  replay-r1/results.json
+f947bc1898319abcd9de51a3f54ffdf486569aaca3e0b1441b11ad6b1c3d3451  replay-r2/results.json
+
