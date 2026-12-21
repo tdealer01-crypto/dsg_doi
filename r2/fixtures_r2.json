@@ -1,0 +1,4015 @@
+[
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {
+        "X": "B"
+      }
+    },
+    "id": "C01_ram_8GiB_shortage",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 8,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "stay1",
+        "no_lm": false,
+        "ram": 8,
+        "role": "stay1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "stay2",
+        "no_lm": false,
+        "ram": 8,
+        "role": "stay2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [
+      [
+        "DC1",
+        "DC2"
+      ]
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "DC1": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C02_live_role_collision",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 32,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 32,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 32,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "DC1",
+        "no_lm": false,
+        "ram": 4,
+        "role": "DC",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "DC2",
+        "no_lm": false,
+        "ram": 4,
+        "role": "DC",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "other",
+        "no_lm": false,
+        "ram": 4,
+        "role": "other",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "restricted": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C03_storage_or_possible_owner",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "C"
+        ],
+        "name": "restricted",
+        "no_lm": false,
+        "ram": 4,
+        "role": "restricted",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A",
+      "Y": "B",
+      "Z": "C"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ],
+      "Y": [
+        "A",
+        "B",
+        "C"
+      ],
+      "Z": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "post_fail_C": "unsat",
+        "pre": "sat",
+        "pre_fail_A": "sat",
+        "pre_fail_B": "sat",
+        "pre_fail_C": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C04_n_minus_one_fragmentation",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "moves": 0,
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "smallA",
+        "no_lm": false,
+        "ram": 4,
+        "role": "smallA",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "smallB",
+        "no_lm": false,
+        "ram": 8,
+        "role": "smallB",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Z",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "C",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "bigC",
+        "no_lm": false,
+        "ram": 12,
+        "role": "bigC",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "C",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 4,
+        "role": "move",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A",
+      "Y": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ],
+      "Y": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "pre": "sat",
+        "step_01": "unsat",
+        "step_02": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "a_move": "Live",
+        "b_move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C05_sequential_transient",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "a_move",
+        "no_lm": false,
+        "ram": 8,
+        "role": "a_move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "a_stay",
+        "no_lm": false,
+        "ram": 8,
+        "role": "a_stay",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b_move",
+        "no_lm": false,
+        "ram": 8,
+        "role": "b_move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b_stay",
+        "no_lm": false,
+        "ram": 8,
+        "role": "b_stay",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B",
+      "Y": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ],
+      "Y": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C06_excluded_background_load",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 8,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": true,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "excluded",
+        "no_lm": false,
+        "ram": 8,
+        "role": "excluded",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C07_cpu_oversubscription",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 8,
+        "ram": 32,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 8,
+        "ram": 32,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 8,
+        "ram": 32,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 4,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 2,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 3,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 3,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [
+      [
+        "move",
+        "mate"
+      ]
+    ],
+    "anti": [],
+    "csv": {
+      "X": "B",
+      "Y": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ],
+      "Y": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C08_explicit_affinity",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 2,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "mate",
+        "no_lm": false,
+        "ram": 2,
+        "role": "mate",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "restricted": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C09_site_restriction",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "east",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "west",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "east",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "C"
+        ],
+        "name": "restricted",
+        "no_lm": false,
+        "ram": 2,
+        "role": "restricted",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "post_fail_A": "sat",
+        "pre": "sat",
+        "pre_fail_A": "sat"
+      },
+      "gate": "PASS",
+      "methods": {},
+      "owners": {
+        "X": "A"
+      }
+    },
+    "id": "C10_phase_A_positive",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a1",
+        "no_lm": false,
+        "ram": 4,
+        "role": "a1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a2",
+        "no_lm": false,
+        "ram": 4,
+        "role": "a2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [
+      [
+        "DC1",
+        "DC2"
+      ]
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "DC1": "OffHold"
+      },
+      "owners": {}
+    },
+    "id": "C11_off_hold_positive",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 0,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "DC1",
+        "no_lm": false,
+        "ram": 0,
+        "role": "DC",
+        "state": "Off"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "DC2",
+        "no_lm": false,
+        "ram": 4,
+        "role": "DC",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "other",
+        "no_lm": false,
+        "ram": 4,
+        "role": "other",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "ManualShutdown"
+      },
+      "owners": {}
+    },
+    "id": "C12_no_live_migration_positive",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "move",
+        "no_lm": true,
+        "ram": 4,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Skip"
+      },
+      "owners": {}
+    },
+    "id": "C13_unusable_target_positive",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": false
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "BLOCK"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 4,
+        "role": "move",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "post": "sat",
+        "post_fail_A": "sat",
+        "post_fail_B": "sat",
+        "post_fail_C": "sat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C14_safe_live_positive",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "moves": 1,
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 2,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {},
+      "gate": "NOT VERIFIED",
+      "methods": {},
+      "owners": {}
+    },
+    "id": "C15_missing_capacity",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": null,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "x",
+        "no_lm": false,
+        "ram": 2,
+        "role": "x",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {},
+      "gate": "NOT VERIFIED",
+      "methods": {},
+      "owners": {}
+    },
+    "id": "C16_missing_inventory",
+    "inventory_complete": false,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "x",
+        "no_lm": false,
+        "ram": 2,
+        "role": "x",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "conflict": true,
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {},
+      "gate": "BLOCK",
+      "methods": {},
+      "owners": {}
+    },
+    "id": "C17_conflicting_evidence",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "BLOCK"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "x",
+        "no_lm": false,
+        "ram": 2,
+        "role": "x",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "C"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "expected": {
+      "ambiguous": true,
+      "checks": {},
+      "gate": "PASS",
+      "methods": {},
+      "owners": {}
+    },
+    "id": "C18_ambiguous_votes",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "owner": "A",
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B",
+      "Y": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ],
+      "Y": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "sat",
+        "post": "unsat",
+        "pre": "sat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C19_nonclustered_load",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "move",
+        "no_lm": false,
+        "ram": 8,
+        "role": "move",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b1",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b2",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "B"
+        ],
+        "clustered": false,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": false,
+        "failover_targets": [
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "B"
+        ],
+        "name": "local",
+        "no_lm": false,
+        "ram": 8,
+        "role": "local",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "checks": {
+        "any_placement": "unsat",
+        "post": "unsat",
+        "pre": "unsat"
+      },
+      "gate": "PASS",
+      "methods": {
+        "a": "Live"
+      },
+      "owners": {}
+    },
+    "id": "C20_no_feasible_assignment",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 18,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 18,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A",
+      "Y": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ],
+      "Y": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R21_safe_staging_sequence",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 8,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 8,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "aligned_post": 2,
+      "moves": 3,
+      "status": "PASS"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "Y",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 8,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 8,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R22_explicit_migration_reservation",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 1
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 8,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "aligned_post": 1,
+      "moves": 0,
+      "status": "PASS"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "incoming",
+        "no_lm": false,
+        "ram": 4,
+        "role": "incoming",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "existing",
+        "no_lm": true,
+        "ram": 4,
+        "role": "existing",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R23_migration_target_restricted",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "aligned_post": 1,
+      "moves": 0,
+      "status": "PASS"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "C"
+        ],
+        "name": "incoming",
+        "no_lm": false,
+        "ram": 4,
+        "role": "incoming",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "existing",
+        "no_lm": true,
+        "ram": 4,
+        "role": "existing",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "B"
+      ]
+    },
+    "id": "R24_csv_owner_restricted",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "owner": "B",
+      "status": "PASS"
+    },
+    "vm_moves_only": false,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "id": "R25_missing_csv_eligibility",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R26_case_insensitive_duplicate",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "BLOCK"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "VM",
+        "no_lm": false,
+        "ram": 2,
+        "role": "VM",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "vm",
+        "no_lm": false,
+        "ram": 2,
+        "role": "vm",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "anti": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R27_incompatible_hard_policies",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R28_invalid_node_flag",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": "false"
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "BLOCK"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R29_failover_target_missing",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R30_failover_target_too_narrow",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "FAIL"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R31_unknown_migration_overhead",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": null
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R32_unknown_vm_state",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Paused"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R33_budget_exhaustion",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "max_states": 1,
+      "status": "NOT VERIFIED"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": false,
+        "ram": 2,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "A"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R34_zero_vm_inventory",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "moves": 0,
+      "status": "PASS"
+    },
+    "vm_moves_only": true,
+    "vms": []
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "B"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R35_no_LM_preservation",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "moves": 0,
+      "status": "PASS"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a",
+        "no_lm": true,
+        "ram": 3,
+        "role": "a",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b",
+        "no_lm": false,
+        "ram": 2,
+        "role": "b",
+        "state": "Running"
+      }
+    ]
+  },
+  {
+    "aff": [],
+    "anti": [],
+    "csv": {
+      "X": "C"
+    },
+    "csv_allowed": {
+      "X": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "id": "R36_pool_spread_improvement",
+    "inventory_complete": true,
+    "migration_overhead": {
+      "cpu": 0,
+      "ram": 0
+    },
+    "nodes": {
+      "A": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "B": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      },
+      "C": {
+        "cpu": 12,
+        "ram": 16,
+        "site": "s",
+        "usable": true
+      }
+    },
+    "policy_version": "synthetic-r2-explicit-v1",
+    "r2_expected": {
+      "aligned_post": 2,
+      "moves": 2,
+      "status": "PASS"
+    },
+    "vm_moves_only": true,
+    "vms": [
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "pool",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "A",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "a2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "pool",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b1",
+        "no_lm": false,
+        "ram": 2,
+        "role": "pool",
+        "state": "Running"
+      },
+      {
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "clustered": true,
+        "cpu": 1,
+        "csv": "X",
+        "excluded": false,
+        "failover_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "host": "B",
+        "migration_targets": [
+          "A",
+          "B",
+          "C"
+        ],
+        "name": "b2",
+        "no_lm": false,
+        "ram": 2,
+        "role": "pool",
+        "state": "Running"
+      }
+    ]
+  }
+]

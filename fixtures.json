@@ -1,0 +1,1735 @@
+[
+  {
+    "id": "C01_ram_8GiB_shortage",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "stay1",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "stay1",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "stay2",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "stay2",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {
+        "X": "B"
+      }
+    }
+  },
+  {
+    "id": "C02_live_role_collision",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 32,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 32,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 32,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "DC1",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "DC",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "DC2",
+        "host": "B",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "DC",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "other",
+        "host": "B",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "other",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [
+      [
+        "DC1",
+        "DC2"
+      ]
+    ],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "DC1": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C03_storage_or_possible_owner",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "restricted",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "restricted",
+        "allowed": [
+          "A",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "restricted": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C04_n_minus_one_fragmentation",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "smallA",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "smallA",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "smallB",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "Y",
+        "role": "smallB",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "bigC",
+        "host": "C",
+        "ram": 12,
+        "cpu": 1,
+        "csv": "Z",
+        "role": "bigC",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "move",
+        "host": "C",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "A",
+      "Y": "B",
+      "Z": "C"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat",
+        "pre_fail_A": "sat",
+        "pre_fail_B": "sat",
+        "pre_fail_C": "sat",
+        "post_fail_C": "unsat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C05_sequential_transient",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "a_move",
+        "host": "A",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "Y",
+        "role": "a_move",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "a_stay",
+        "host": "A",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "a_stay",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b_move",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b_move",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b_stay",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "Y",
+        "role": "b_stay",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "A",
+      "Y": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": true,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat",
+        "step_01": "unsat",
+        "step_02": "sat"
+      },
+      "methods": {
+        "a_move": "Live",
+        "b_move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C06_excluded_background_load",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "excluded",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "Y",
+        "role": "excluded",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": true,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B",
+      "Y": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C07_cpu_oversubscription",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 32,
+        "cpu": 8,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 32,
+        "cpu": 8,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 32,
+        "cpu": 8,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 2,
+        "cpu": 4,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 3,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 3,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C08_explicit_affinity",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "mate",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "Y",
+        "role": "mate",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B",
+      "Y": "A"
+    },
+    "anti": [],
+    "aff": [
+      [
+        "move",
+        "mate"
+      ]
+    ],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C09_site_restriction",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "east"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "west"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "east"
+      }
+    },
+    "vms": [
+      {
+        "name": "restricted",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "restricted",
+        "allowed": [
+          "A",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "restricted": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C10_phase_A_positive",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "a1",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "a1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "a2",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "a2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat",
+        "pre_fail_A": "sat",
+        "post_fail_A": "sat"
+      },
+      "methods": {},
+      "owners": {
+        "X": "A"
+      }
+    }
+  },
+  {
+    "id": "C11_off_hold_positive",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "DC1",
+        "host": "A",
+        "ram": 0,
+        "cpu": 0,
+        "csv": "X",
+        "role": "DC",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Off",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "DC2",
+        "host": "B",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "DC",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "other",
+        "host": "B",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "other",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [
+      [
+        "DC1",
+        "DC2"
+      ]
+    ],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat"
+      },
+      "methods": {
+        "DC1": "OffHold"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C12_no_live_migration_positive",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": true,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat"
+      },
+      "methods": {
+        "move": "ManualShutdown"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C13_unusable_target_positive",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": false,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 4,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": true,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat"
+      },
+      "methods": {
+        "move": "Skip"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C14_safe_live_positive",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "sat",
+        "post_fail_A": "sat",
+        "post_fail_B": "sat",
+        "post_fail_C": "sat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C15_missing_capacity",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": null,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "x",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "x",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "A"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "NOT VERIFIED",
+      "checks": {},
+      "methods": {},
+      "owners": {}
+    }
+  },
+  {
+    "id": "C16_missing_inventory",
+    "inventory_complete": false,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "x",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "x",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "A"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "NOT VERIFIED",
+      "checks": {},
+      "methods": {},
+      "owners": {}
+    }
+  },
+  {
+    "id": "C17_conflicting_evidence",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "x",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "x",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "A"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "BLOCK",
+      "checks": {},
+      "methods": {},
+      "owners": {}
+    },
+    "conflict": true
+  },
+  {
+    "id": "C18_ambiguous_votes",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "C": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "a",
+        "host": "A",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "a",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b",
+        "allowed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "C"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {},
+      "methods": {},
+      "owners": {},
+      "ambiguous": true
+    }
+  },
+  {
+    "id": "C19_nonclustered_load",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "move",
+        "host": "A",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "X",
+        "role": "move",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b1",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b1",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b2",
+        "host": "B",
+        "ram": 2,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b2",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "local",
+        "host": "B",
+        "ram": 8,
+        "cpu": 1,
+        "csv": "Y",
+        "role": "local",
+        "allowed": [
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": false
+      }
+    ],
+    "csv": {
+      "X": "B",
+      "Y": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "sat",
+        "post": "unsat",
+        "any_placement": "sat"
+      },
+      "methods": {
+        "move": "Live"
+      },
+      "owners": {}
+    }
+  },
+  {
+    "id": "C20_no_feasible_assignment",
+    "inventory_complete": true,
+    "nodes": {
+      "A": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      },
+      "B": {
+        "ram": 16,
+        "cpu": 12,
+        "usable": true,
+        "site": "s"
+      }
+    },
+    "vms": [
+      {
+        "name": "a",
+        "host": "A",
+        "ram": 18,
+        "cpu": 1,
+        "csv": "X",
+        "role": "a",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      },
+      {
+        "name": "b",
+        "host": "B",
+        "ram": 18,
+        "cpu": 1,
+        "csv": "X",
+        "role": "b",
+        "allowed": [
+          "A",
+          "B"
+        ],
+        "state": "Running",
+        "excluded": false,
+        "no_lm": false,
+        "clustered": true
+      }
+    ],
+    "csv": {
+      "X": "B"
+    },
+    "anti": [],
+    "aff": [],
+    "vm_moves_only": false,
+    "expected": {
+      "gate": "PASS",
+      "checks": {
+        "pre": "unsat",
+        "post": "unsat",
+        "any_placement": "unsat"
+      },
+      "methods": {
+        "a": "Live"
+      },
+      "owners": {}
+    }
+  }
+]
